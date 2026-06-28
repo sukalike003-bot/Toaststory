@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Toast Story - Premium Roti Bakar</title>
+<style>
+/* --- BASE & UTILITIES --- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:#fcf8f4;color:#4a2c11;line-height:1.6;scroll-behavior: smooth;}
+
+/* --- NAVIGASI HEADER (Menu Atas) --- */
+nav {
+    background: #5b2d16;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.nav-container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    padding: 14px 0;
+}
+.nav-container a {
+    color: #dfd5ce;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.nav-container a:hover {
+    color: #ffffff;
+}
+
+/* --- HERO BANNER --- */
+.hero-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.banner {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+/* --- SECTION STYLE --- */
+section {
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+.section-title {
+    font-size: 20px;
+    color: #6d4322;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #8B5E3C;
+    padding-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- PROFILE / BERANDA --- */
+.profile-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(139,94,60,0.04);
+    border: 1px solid rgba(139,94,60,0.02);
+}
+/* Efek Mengetik Animasi */
+.typing-text {
+    font-weight: bold;
+    color: #8B5E3C;
+    border-right: 2px solid #8B5E3C;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 100%;
+    animation: typing 3.5s steps(30, end) infinite, blink .75s step-end infinite;
+}
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { from, to { border-color: transparent } 50% { border-color: #8B5E3C } }
+
+/* --- PRODUK CARD --- */
+.menu-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(139,94,60,0.05);
+    border: 1px solid rgba(139,94,60,0.03);
+}
+.menuimg {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    display: block;
+}
+
+/* --- FORM PEMESANAN --- */
+.form-box {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(139,94,60,0.06);
+    border: 1px solid rgba(139,94,60,0.04);
+}
+.form-group {
+    margin-bottom: 16px;
+}
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #6d4322;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfd5ce;
+    border-radius: 12px;
+    background: #fcfbf9;
+    font-size: 14px;
+    color: #4a2c11;
+    outline: none;
+}
+.form-group input:focus, .form-group textarea:focus {
+    border-color: #8B5E3C;
+}
+
+/* --- STYLING CHECKBOX BARU --- */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal !important;
+    cursor: pointer;
+    background: #fcfbf9;
+    padding: 10px 14px;
+    border: 1px solid #dfd5ce;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+.checkbox-label input {
+    width: auto;
+    cursor: pointer;
+}
+.checkbox-label:hover {
+    border-color: #8B5E3C;
+    background: #fff8f2;
+}
+
+/* --- BUTTON KIRIM --- */
+.btn-submit {
+    width: 100%;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+    transition: 0.2s;
+}
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* --- PAYMENT & SOCIAL INFO --- */
+.payment-info {
+    text-align: center;
+    font-size: 12px;
+    color: #a3846c;
+    margin-top: 15px;
+    font-weight: bold;
+}
+.social {
+    text-align: center;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(139,94,60,0.04);
+    margin-top: 25px;
+}
+.social-box {
+    background: #fff0e6;
+    padding: 10px;
+    border-radius: 12px;
+    color: #8B5E3C;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 13px;
+}
+.social-box:last-child { margin-bottom: 0; }
+
+footer {
+    margin-top: 50px;
+    background: #361e0a;
+    color: #dfd5ce;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGASI MENU -->
+<nav>
+    <div class="nav-container">
+        <a href="#beranda">🏡 Beranda</a>
+        <a href="#produk">🍞 Produk</a>
+        <a href="#pesan">📝 Form Pesan</a>
+    </div>
+</nav>
+
+<!-- HERO COVER -->
+<div class="hero-container">
+    <img src="cover.png" class="banner" alt="Header Toast Story">
+</div>
+
+<div class="container">
+    
+    <!-- SECTION 1: BERANDA / PROFILE -->
+    <section id="beranda">
+        <h2 class="section-title">🏡 Beranda & Profil</h2>
+        <div class="profile-box">
+            <div class="typing-text">✨ Cerita Lezat di Setiap Gigitan...</div>
+            <p style="margin-top: 10px; font-size: 14px; text-align: justify;">
+                Selamat datang di <strong>Toast Story</strong>! Kami menyajikan varian roti bakar premium dengan tekstur yang lembut di dalam dan renyah di luar. Menggunakan bahan-bahan pilihan berkualitas tinggi untuk menemani setiap cerita manismu.
+            </p>
+            <p style="margin-top: 8px; font-size: 13px; color: #8B5E3C; font-weight: bold;">
+                🕒 Jam Operasional: 16.00 - 22.00 WIB
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: PRODUK -->
+    <section id="produk">
+        <h2 class="section-title">🍫 Produk Kami</h2>
+        
+        <div class="menu-card">
+            <img src="premium.png" class="menuimg" alt="Menu Premium">
+        </div>
+
+        <div class="menu-card">
+            <img src="favorit.png" class="menuimg" alt="Menu Favorit">
+        </div>
+
+        <div class="menu-card">
+            <img src="harga.png" class="menuimg" alt="Harga">
+        </div>
+    </section>
+
+    <!-- SECTION 3: FORM PEMESANAN INTERAKTIF -->
+    <section id="pesan">
+        <h2 class="section-title">📝 Form Pemesanan</h2>
+        <div class="form-box">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Nama Pemesan:</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+                </div>
+                
+                <!-- BAGIAN KOTAK CENTANG (MULTIPLE SELECT) -->
+                <div class="form-group">
+                    <label>Pilih Kategori Menu (Bisa pilih lebih dari satu):</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="kategori" value="Menu Premium"> 🍫 Menu Premium
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="kategori" value="Menu Favorit"> ❤️ Menu Favorit
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Detail Pesanan & Jumlah:</label>
+                    <textarea id="detail" rows="3" placeholder="Contoh: 1 Choco Lava (Premium), 2 Cheese Melt (Favorit)" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Alamat Pengiriman / Catatan:</label>
+                    <textarea id="alamat" rows="2" placeholder="Masukkan alamat lengkap" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">🚀 Kirim Pesanan via WhatsApp</button>
+            </form>
+            
+            <div class="payment-info">
+                💳 Metode Pembayaran: Cash / QRIS / Transfer DANA
+            </div>
+        </div>
+    </section>
+
+    <!-- SOSIAL MEDIA -->
+    <div class="social">
+        <div class="social-box">📸 Instagram: @toaststory <span style="color: #a3846c; font-size: 12px; font-weight: normal; margin-left: 5px;">(Coming Soon)</span></div>
+        <div class="social-box">🎵 TikTok: @toaststory <span style="color: #a3846c; font-size: 12px; font-weight: normal; margin-left: 5px;">(Coming Soon)</span></div>
+    </div>
+</div>
+
+<!-- FOOTER BERSIH TANPA TEKS TUGAS -->
+<footer>© Toast Story</footer>
+
+<!-- SCRIPT LOGIKAL UNTUK MEMBACA BANYAK PILIHAN -->
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Ambil data input nama, detail, alamat
+    const nama = document.getElementById('nama').value;
+    const detail = document.getElementById('detail').value;
+    const alamat = document.getElementById('alamat').value;
+    
+    // Ambil semua kategori yang dicentang oleh user
+    const checkboxKategori = document.querySelectorAll('input[name="kategori"]:checked');
+    let listKategori = [];
+    checkboxKategori.forEach((cb) => {
+        listKategori.push(cb.value);
+    });
+    
+    // Validasi: Kalau pembeli lupa centang menunya sama sekali
+    if (listKategori.length === 0) {
+        alert("Silakan pilih minimal satu kategori menu!");
+        return;
+    }
+    
+    // Gabungkan pilihan kategori menjadi teks terpisah koma (misal: "Menu Premium, Menu Favorit")
+    const kategoriTerpilih = listKategori.join(", ");
+    
+    // Nomor tujuan WhatsApp
+    const nomorWA = "6281369853024";
+    
+    // Susun teks pesan secara aman
+    const teksNormal = `Halo Toast Story 👋\n\n` +
+                       `*BERIKUT DATA PESANAN SAYA:*\n` +
+                       `👤 *Nama:* ${nama}\n` +
+                       `📦 *Kategori:* ${kategoriTerpilih}\n` +
+                       `📝 *Detail:* ${detail}\n` +
+                       `📍 *Alamat:* ${alamat}\n\n` +
+                       `Mohon segera diproses ya, terima kasih!`;
+    
+    // Encode teks biar konversi emoji 100% aman dan bebas error kotak hitam
+    const teksAman = encodeURIComponent(teksNormal);
+    
+    // Redirect ke WhatsApp
+    window.open(`https://api.whatsapp.com/send?phone=${nomorWA}&text=${teksAman}`, '_blank');
+});
+</script>
+
+</body>
+</html>
